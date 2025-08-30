@@ -25,7 +25,7 @@
 	# Set __version__
     $ echo $__version__
 	$ git checkout -b release-$__version__
-    $ git commit -m"Get ready for release $__version__" .
+    $ git commit -m"Get ready for release $__version__".
 
 # Update ChangeLog:
 
@@ -81,7 +81,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Check packages
 
-	$ twine check dist/mathics3_trepan-$__version__*s
+	$ twine check dist/mathics3_trepan-$__{version__}*
 
 # Release on GitHub
 
@@ -93,7 +93,7 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 
 Todo: turn this into a script in `admin-tools`
 
-	$ git pull # to pull down new tag
+	$ git pull # to pull down the new tag
 	$ pushd /tmp/gittest
 	$ pip install --no-build-isolation -e git+https://github.com/Mathics3/Mathics3-Module-trepan.git@${__version__}#egg=Mathics3-Module-trepan
 	$ mathics
@@ -125,4 +125,4 @@ Check on https://pypi.org/project/Mathics3-Module-trepan/
 
 # Bump version to dev
 
-In `trepan/version.py` bump number and add .dev0`.
+In `trepan/version.py`, bump version number and add `.dev0`.
