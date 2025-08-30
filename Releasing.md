@@ -19,17 +19,32 @@
 
     $ git pull
 
-# Change version in trepan/version.py:
+# Change version in pymathics/trepan/version.py:
 
 	$ emacs pymathics/trepan/version.py
-    $ source pymathics/trepan/version.py
+	# Set __version__
     $ echo $__version__
+	$ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__" .
 
 # Update ChangeLog:
 
     $ make ChangeLog
 	$ codespell ChangeLog
+
+If ChangeLog has spelling typos, make the corrections and:
+
+    $ cp ChangeLog ChangeLog-spell-corrected
+    $ mv -v ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
+    $ codespell ChangeLog
+    $ make ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected
+
+If the diff looks like it captures the corrections:
+
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
 
 #  Update NEWS.md from ChangeLog:
 
@@ -44,17 +59,29 @@ Todo: turn this into a script in `admin-tools`
 	$ pyenv local 3.12.6  # or some other non-current version
 	$ pip install -e git+https://github.com/Mathics3/Mathics3-trepan.git#egg=Mathics3-trepan
 	$ mathics
-	$ LoadModule["pymathics.trepan"]
+	In[1] LoadModule["pymathics.trepan"]
+    In[2]:= Debugger[]
+    (Mathics3 Debug) continue
+    Out[2]= Debugger[]
+    In[3]:= TraceActivate[SymPy->True, mpmath->True]
+    Out[3]= TraceActivate[SymPy → True, mpmath → True]
+
+    In[4]:= Exp[1.0]
+    mpmath call  : mpmath.ctx_base.StandardBaseContext.power(2.718281828459045, 1.0)
+    mpmath result: 2.71828182845905
+    Out[4]= 2.71828
+	In[5] TraceEvaluation[Exp[-1.0]]
+    In[6]:= Quit[]
 	$ pip uninstall Mathics3-trepan
 	$ popd
 
 # Make packages and check
 
-    $ ./admin-tools/make-dist-newest.sh
+    $ python -m build
 
 # Check packages
 
-	$ twine check dist/mathics3_trepan-$__version__*
+	$ twine check dist/mathics3_trepan-$__version__*s
 
 # Release on github
 
@@ -78,7 +105,7 @@ Todo: turn this into a script in `admin-tools`
 
 	$ twine upload dist/Mathics3_trepan-${__version__}*.{whl,gz}
 
-Check on https://pypi.org/project/trepan3k/
+Check on https://pypi.org/project/Mathics3-trepan/
 
 # Push and Pull tags:
 
