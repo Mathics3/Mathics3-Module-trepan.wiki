@@ -85,7 +85,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Release on GitHub
 
-Goto https://github.com/Mathics3/Mathics3-trepan/releases/new
+Goto https://github.com/Mathics3/Mathics3-Module-trepan/releases/new
 
 Set the version, copy the `CHANGES.rst` item, and upload the binaries.
 
@@ -121,7 +121,7 @@ Check on https://pypi.org/project/Mathics3-Module-trepan/
 
 # Move dist files to uploaded
 
-	$ mv -v dist/trepan3k-${__version__}* dist/uploaded
+	$ mv -v dist/mathics3_module_trepan3k-${__version__}* dist/uploaded
 
 # Bump version to dev
 
