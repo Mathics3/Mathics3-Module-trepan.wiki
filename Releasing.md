@@ -95,21 +95,29 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
 	$ pushd /tmp/gittest
-	$ pip install -e git+https://github.com/rocky/python3-trepan.git@${__version__}#egg=trepan3k
-	$ trepan3k --version
-	$ trepan3k trepan3k
-	$ pip uninstall trepan3k
+	$ pip install --no-build-isolation -e git+https://github.com/Mathics3/Mathics3-Module-trepan.git@${__version__}#egg=Mathics3-Module-trepan
+	$ mathics
+	In[1] LoadModule["pymathics.trepan"]
+    In[2]:= Debugger[]
+    (Mathics3 Debug) continue
+    Out[2]= Debugger[]
+    In[3]:= TraceActivate[SymPy->True, mpmath->True]
+    Out[3]= TraceActivate[SymPy → True, mpmath → True]
+
+    In[4]:= Exp[1.0]
+    mpmath call  : mpmath.ctx_base.StandardBaseContext.power(2.718281828459045, 1.0)
+    mpmath result: 2.71828182845905
+    Out[4]= 2.71828
+	In[5] TraceEvaluation[Exp[-1.0]]
+    In[6]:= Quit[]
+	$ pip uninstall Mathics3-Module-trepan
 	$ popd
 
 # Get on PyPI
 
-	$ twine upload dist/Mathics3_trepan-${__version__}*.{whl,gz}
+	$ twine upload dist/mathics3_module_trepan-${__version__}*.{whl,gz}
 
-Check on https://pypi.org/project/Mathics3-trepan/
-
-# Push and Pull tags:
-
-    $ git pull --tags
+Check on https://pypi.org/project/Mathics3-Module-trepan/
 
 # Move dist files to uploaded
 
