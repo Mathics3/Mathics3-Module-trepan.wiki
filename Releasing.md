@@ -5,14 +5,14 @@
 - [Change version in trepan/version.py:](#change-version-in-trepanversionpy)
 - [Update ChangeLog:](#update-changelog)
 - [Update NEWS.md from ChangeLog:](#update-newsmd-from-changelog)
-- [Check package from github](#check-package-from-github)
+- [Check package from GitHub](#check-package-from-github)
 - [Make packages and check](#make-packages-and-check)
 - [Check packages](#check-packages)
-- [Release on github](#release-on-github)
+- [Release on GitHub](#release-on-github)
 - [Get on PyPI](#get-on-pypi)
 - [Push and Pull tags:](#push-and-pull-tags)
 - [Move dist files to uploaded](#move-dist-files-to-uploaded)
-- [Bump version do dev](#bump-version-do-dev)
+- [Bump version to dev](#bump-version-do-dev)
 
 <!-- markdown-toc end -->
 # Get latest sources:
@@ -51,13 +51,13 @@ If the diff looks like it captures the corrections:
     $ git commit --amend .
     $ git push origin HEAD # get CI testing going early
 
-# Check package from github
+# Check package from GitHub
 
 Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.12.6  # or some other non-current version
-	$ pip install -e git+https://github.com/Mathics3/Mathics3-trepan.git#egg=Mathics3-trepan
+	$ pyenv local 3.13.5  # or some other non-current version
+	$ pip install --no-build-isolation -e git+https://github.com/Mathics3/Mathics3-Module-trepan.git#egg=Mathics3-Module-trepan
 	$ mathics
 	In[1] LoadModule["pymathics.trepan"]
     In[2]:= Debugger[]
@@ -83,11 +83,11 @@ Todo: turn this into a script in `admin-tools`
 
 	$ twine check dist/mathics3_trepan-$__version__*s
 
-# Release on github
+# Release on GitHub
 
 Goto https://github.com/Mathics3/Mathics3-trepan/releases/new
 
-Set version, copy in `CHANGES.rst` item, upload binaries.
+Set the version, copy the `CHANGES.rst` item, and upload the binaries.
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
