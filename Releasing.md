@@ -81,7 +81,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Check packages
 
-	$ twine check dist/mathics3_trepan-$__{version__}*
+	$ twine check dist/mathics3_module_trepan-${__version__}*
 
 # Release on GitHub
 
