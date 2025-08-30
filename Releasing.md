@@ -72,7 +72,7 @@ Todo: turn this into a script in `admin-tools`
     Out[4]= 2.71828
 	In[5] TraceEvaluation[Exp[-1.0]]
     In[6]:= Quit[]
-	$ pip uninstall Mathics3-trepan
+	$ pip uninstall Mathics3-Module-trepan
 	$ popd
 
 # Make packages and check
