@@ -77,7 +77,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Make packages and check
 
-    $ python -m build
+       $ ./admin-tool/make-dist.sh
 
 # Check packages
 
