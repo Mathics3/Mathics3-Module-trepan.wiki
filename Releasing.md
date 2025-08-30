@@ -115,6 +115,6 @@ Check on https://pypi.org/project/Mathics3-trepan/
 
 	$ mv -v dist/trepan3k-${__version__}* dist/uploaded
 
-# Bump version do dev
+# Bump version to dev
 
 In `trepan/version.py` bump number and add .dev0`.
