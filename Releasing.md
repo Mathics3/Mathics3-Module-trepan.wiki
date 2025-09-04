@@ -21,30 +21,38 @@
 
 # Change version in pymathics/trepan/version.py:
 
-	$ emacs pymathics/trepan/version.py
-	# Set __version__
+```
+
+    $ emacs pymathics/trepan/version.py
     $ echo $__version__
-	$ git checkout -b release-$__version__
+    $ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__".
+```
+
 
 # Update ChangeLog:
 
+```
     $ make ChangeLog
-	$ codespell ChangeLog
+    $ codespell ChangeLog
+```    
 
 If ChangeLog has spelling typos, make the corrections and:
 
+```
     $ cp ChangeLog ChangeLog-spell-corrected
     $ mv -v ChangeLog.orig ChangeLog
     $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
     $ codespell ChangeLog
     $ make ChangeLog
     $ diff -u ChangeLog ChangeLog-spell-corrected
+```    
 
 If the diff looks like it captures the corrections:
 
+```
     $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
-
+```
 
 #  Update NEWS.md from ChangeLog:
 
