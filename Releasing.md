@@ -2,10 +2,10 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Change version in trepan/version.py:](#change-version-in-trepanversionpy)
+- [Change version in pymathics/trepan/version.py:](#change-version-in-pymathicstrepanversionpy)
 - [Update ChangeLog:](#update-changelog)
-- [Update NEWS.md from ChangeLog:](#update-newsmd-from-changelog)
-- [Check package from GitHub](#check-package-from-github)
+- [Update CHANGES.rst from ChangeLog:](#update-changesrst-from-changelog)
+- [Check package from github](#check-package-from-github)
 - [Make packages and check](#make-packages-and-check)
 - [Check packages](#check-packages)
 - [Release on GitHub](#release-on-github)
@@ -29,13 +29,12 @@
     $ git commit -m"Get ready for release $__version__".
 ```
 
-
 # Update ChangeLog:
 
 ```
     $ make ChangeLog
     $ codespell ChangeLog
-```    
+```
 
 If ChangeLog has spelling typos, make the corrections and:
 
@@ -46,7 +45,7 @@ If ChangeLog has spelling typos, make the corrections and:
     $ codespell ChangeLog
     $ make ChangeLog
     $ diff -u ChangeLog ChangeLog-spell-corrected
-```    
+```
 
 If the diff looks like it captures the corrections:
 
@@ -54,7 +53,7 @@ If the diff looks like it captures the corrections:
     $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
 ```
 
-#  Update NEWS.md from ChangeLog:
+#  Update CHANGES.rst from ChangeLog:
 
     $ git commit --amend .
     $ git push origin HEAD # get CI testing going early
